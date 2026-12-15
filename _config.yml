@@ -17,6 +17,10 @@ url: "https://imamabdulaziz.com"
 # Short name used in browser tabs and search results (the full name is long).
 short_title_en: "King Abdulaziz: A History"
 short_title_ar: "الملك عبدالعزيز: سيرة وتاريخ"
+# The name under the icon when the site is added to a phone's home screen.
+# Keep it short (about 12 letters): iPhones cut longer names with "...".
+app_name_en: "Abdulaziz"
+app_name_ar: "عبدالعزيز"
 # Used in the footer.
 title_en: "King Abdulaziz bin Abdulrahman Al Saud, may Allah have mercy on him"
 title_ar: "الملك عبدالعزيز بن عبدالرحمن آل سعود رحمه الله"
@@ -46,6 +50,7 @@ exclude:
   - functions/
   - workers/
   - README.md
+  - tools/
   - Gemfile
   - Gemfile.lock
   - vendor/

@@ -1,0 +1,26 @@
+---
+# Web app manifest for the English site: what phones and computers use when the site
+# is installed or added to the home screen. Names and colours come from _config.yml.
+layout: null
+---
+{
+  "id": "/en/",
+  "name": {{ site.short_title_en | jsonify }},
+  "short_name": {{ site.app_name_en | jsonify }},
+  "description": {{ site.title_en | jsonify }},
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efe2c6",
+  "theme_color": "#a63c22",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

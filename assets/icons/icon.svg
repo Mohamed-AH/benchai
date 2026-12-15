@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Home screen icon (iOS, Android, desktop). Full bleed: the device rounds the corners. -->
+  <!-- adobe red ground, as in the site header -->
+  <rect width="512" height="512" fill="#a63c22"/>
+  <!-- sand band with the header's sawtooth (crenel) edge -->
+  <rect y="420" width="512" height="92" fill="#efe2c6"/>
+  <path fill="#a63c22" d="M0.00 420h42.67l-21.33 30zM42.67 420h42.67l-21.33 30zM85.33 420h42.67l-21.33 30zM128.00 420h42.67l-21.33 30zM170.67 420h42.67l-21.33 30zM213.33 420h42.67l-21.33 30zM256.00 420h42.67l-21.33 30zM298.67 420h42.67l-21.33 30zM341.33 420h42.67l-21.33 30zM384.00 420h42.67l-21.33 30zM426.67 420h42.67l-21.33 30zM469.33 420h42.67l-21.33 30z"/>
+  <!-- the site's mark: three Najdi triangles, as cut in the Masmak walls -->
+  <path fill="#efe2c6" d="M256 95.5 322 216.5 190 216.5zM179 233 245 348.5 113 348.5zM333 233 399 348.5 267 348.5z"/>
+</svg>

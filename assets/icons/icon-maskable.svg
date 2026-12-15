@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Android maskable icon: the triangles stay inside the central safe circle (80%). -->
+  <!-- adobe red ground, as in the site header -->
+  <rect width="512" height="512" fill="#a63c22"/>
+  <!-- sand band with the header's sawtooth (crenel) edge -->
+  <rect y="398" width="512" height="114" fill="#efe2c6"/>
+  <path fill="#a63c22" d="M0.00 398h42.67l-21.33 26zM42.67 398h42.67l-21.33 26zM85.33 398h42.67l-21.33 26zM128.00 398h42.67l-21.33 26zM170.67 398h42.67l-21.33 26zM213.33 398h42.67l-21.33 26zM256.00 398h42.67l-21.33 26zM298.67 398h42.67l-21.33 26zM341.33 398h42.67l-21.33 26zM384.00 398h42.67l-21.33 26zM426.67 398h42.67l-21.33 26zM469.33 398h42.67l-21.33 26z"/>
+  <!-- the site's mark: three Najdi triangles, as cut in the Masmak walls -->
+  <path fill="#efe2c6" d="M256 135.4 306.4 227.8 205.6 227.8zM197.2 240.4 247.6 328.6 146.8 328.6zM314.8 240.4 365.2 328.6 264.4 328.6z"/>
+</svg>
