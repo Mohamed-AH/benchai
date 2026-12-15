@@ -14,6 +14,7 @@ It is a plain [Jekyll](https://jekyllrb.com/) site: no database and no admin pan
 - [Adding a new source](#adding-a-new-source)
 - [Adding a chapter](#adding-a-chapter)
 - [Chapter maps](#chapter-maps)
+- [Home screen icon](#home-screen-icon)
 - [Checks](#checks)
 - [Running it on your computer](#running-it-on-your-computer)
 - [Hosting, domain and contact form](#hosting-domain-and-contact-form)
@@ -38,9 +39,10 @@ _config.yml          Site settings: the King's name, titles, podcast credit, whi
 en/  ar/             All the pages, in Markdown (chapters in en/chapters/ and ar/chapters/)
 _data/               Map content: places.yml, maps.yml, regions.yml
 _layouts/ _includes/ Page templates (HTML)
-assets/              CSS, JavaScript, fonts, map images and the 3D map library
+assets/              CSS, JavaScript, fonts, icons, map images and the 3D map library
 research/            Sources, fact base, transcripts and checks (NOT published on the site)
 functions/ workers/  The contact form's back end (Cloudflare)
+tools/               make-icons.js: makes the icon PNGs from assets/icons/*.svg (NOT published)
 _headers             Security headers and caching for Cloudflare Pages
 .github/workflows/   Automatic checks on every pull request
 ```
@@ -130,6 +132,16 @@ Close-up maps also get a small inset of the whole peninsula with the area shown 
 Visitors whose browser cannot draw 3D see a still image of each map from `assets/maps/fallback/`, with separate images for phones (`-m`) and for dark mode (`-dark`). After changing a map, remake its images with `research/maps/make_fallbacks.js` (run it once as is and once with `PHONE=1`; instructions are at the top of the file).
 
 The maps load a trimmed copy of three.js (`assets/three/three-r160-map.min.js`) holding only the parts they use; `research/maps/three-entry.js` lists those parts and explains how to rebuild it. The terrain image is made by `research/maps/bake_terrain.py`.
+
+## Home screen icon
+
+Visitors can add the site to their phone's home screen (Safari: Share > Add to Home Screen; Android Chrome: Install app). It then opens full screen, like an app, with the red header running up behind the clock.
+
+- **The name under the icon** is `app_name_en` / `app_name_ar` in `_config.yml`. Keep it to about 12 letters, or iPhones cut it short with "...".
+- **The icon designs** are SVG files in `assets/icons/`: `icon.svg` (iPhone, Android, computers), `icon-maskable.svg` (Android shapes such as circles: the triangles stay inside the middle 80%) and `favicon.svg` (browser tabs).
+- **The PNG icons and `favicon.ico`** are made from those SVGs. After changing an SVG, run `node tools/make-icons.js` (it needs `npm install --no-save playwright` and `npx playwright install chromium` once). Don't edit the PNGs by hand.
+- **App settings** (start page, colours, icon list) are in `en/manifest.webmanifest` and `ar/manifest.webmanifest`. Someone who installs from an Arabic page gets the Arabic app, and the same for English.
+- The iPhone settings (icon, title and status bar) are in `_includes/head.html`.
 
 ## Checks
 

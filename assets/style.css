@@ -69,8 +69,8 @@ body::before {
 a { color: var(--adobe); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--adobe-deep); }
 ::selection { background: var(--adobe); color: var(--on-adobe); }
-.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
-@media (min-width: 700px) { .wrap { padding: 0 32px; } }
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+@media (min-width: 700px) { .wrap { padding: 0 max(32px, env(safe-area-inset-right)) 0 max(32px, env(safe-area-inset-left)); } }
 
 h1, h2, h3 { font-family: var(--f-display-en); font-weight: 400; line-height: 1.15; letter-spacing: -.005em; }
 html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: var(--f-display-ar); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
@@ -96,7 +96,14 @@ main:focus { outline: none; }
 .skip-link:focus { top: 12px; }
 
 /* ---------- header ---------- */
-.site-header { position: relative; z-index: 2; background: var(--adobe); color: var(--on-adobe); }
+.site-header { position: relative; z-index: 2; background: var(--adobe); color: var(--on-adobe); padding-top: env(safe-area-inset-top); }
+/* Opened from the home screen, an iPhone shows its clock over the page (see head.html).
+   This red strip sits behind the clock so it stays readable while the page scrolls.
+   In a normal browser tab the inset is 0, so the strip has no height. */
+body::after {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); z-index: 99;
+  background: var(--adobe); pointer-events: none;
+}
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .site-header .crenels { position: absolute; inset-inline: 0; bottom: -13px; }
 .brand {
@@ -461,11 +468,11 @@ html[dir="rtl"] .tile-t { font-family: var(--f-display-ar); font-weight: 500; fo
 .footer-row { display: flex; justify-content: space-between; gap: 16px; padding-top: 26px; padding-bottom: 26px; font-family: var(--f-label); font-size: .95rem; }
 .site-footer a { color: var(--sand); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.footer-credit { margin: 0; padding-bottom: 26px; font-size: .92rem; opacity: .85; }
+.footer-credit { margin: 0; padding-bottom: calc(26px + env(safe-area-inset-bottom)); font-size: .92rem; opacity: .85; }
 
 /* ---------- landing (/) ---------- */
 .landing { min-height: 100vh; width: 100%; display: grid; grid-template-rows: 1fr auto; }
-.landing-inner { align-self: center; text-align: center; padding: 48px 16px 24px; }
+.landing-inner { align-self: center; text-align: center; padding: calc(48px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left)); }
 .landing .t-ar { font-family: var(--f-display-ar); font-weight: 700; font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1.3; margin: 0; color: var(--adobe); }
 .landing .t-en { font-family: var(--f-display-en); font-size: clamp(1.6rem, 4.5vw, 2.8rem); margin: 4px 0 0; line-height: 1.2; }
 .landing .choices { display: flex; gap: 18px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
@@ -551,7 +558,7 @@ html[dir="rtl"] .tile-t { font-family: var(--f-display-ar); font-weight: 500; fo
 @media print {
   :root { --sand: #fff; --sand-2: #fff; --ink: #000; --ink-soft: #333; --clay: #999; --adobe: #000; --adobe-deep: #000; }
   body { background: #fff; font-size: 12pt; line-height: 1.5; display: block; }
-  body::before, .skip-link, .site-header, .site-footer .crenels, .toc, .pager, .map-stage, .map-note, .ch-num, .masmak, .hero-ghost { display: none !important; }
+  body::before, body::after, .skip-link, .site-header, .site-footer .crenels, .toc, .pager, .map-stage, .map-note, .ch-num, .masmak, .hero-ghost { display: none !important; }
   .layout { display: block; padding: 0; }
   .content { max-width: none; }
   .site-footer { background: none; color: #000; border-top: 1px solid #999; }

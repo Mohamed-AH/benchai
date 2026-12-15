@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Browser tab icon: the site's mark. Follows the device's light/dark setting, like the header. -->
+  <style>
+    .bg { fill: #a63c22; } .mark { fill: #efe2c6; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #e2734c; } .mark { fill: #1a120d; } }
+  </style>
+  <rect class="bg" width="32" height="32" rx="6"/>
+  <path class="mark" d="M16 5l6 11H10zM9 17.5l6 10.5H3zm14 0l6 10.5H17z"/>
+</svg>
