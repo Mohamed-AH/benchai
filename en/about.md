@@ -28,3 +28,7 @@ Places marked ≈ are approximate. Grey names are today's cities, shown only to 
 ## Fonts
 
 Gloock, Markazi Text and Reem Kufi, under the SIL Open Font License.
+
+## What we measure
+
+To learn which parts of the history readers find useful, the site counts which pages are read, how far down a chapter readers get, how long a page is open, which links and map controls are used, and the answers to “Was this chapter useful?”. It uses no cookies and keeps nothing that identifies you: no IP address, no name and no way to follow a visitor from one visit to the next. Only the page, its language, the kind of device (phone, tablet or computer) and the country are kept. If your browser asks sites not to track you, the site’s own counter sends nothing, except a Useful? answer you choose to give. Page views are also counted by Cloudflare Web Analytics, which works the same way, without cookies.

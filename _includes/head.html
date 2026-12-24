@@ -58,6 +58,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {%- comment -%} Cookie-free visitor statistics: see assets/stats.js and the README. {%- endcomment %}
+  <script src="{{ '/assets/stats.js' | relative_url }}" defer></script>
   {%- if page.layout == "chapter" %}
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [

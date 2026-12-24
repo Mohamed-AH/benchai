@@ -41,8 +41,8 @@ _data/               Map content: places.yml, maps.yml, regions.yml
 _layouts/ _includes/ Page templates (HTML)
 assets/              CSS, JavaScript, fonts, icons, map images and the 3D map library
 research/            Sources, fact base, transcripts and checks (NOT published on the site)
-functions/ workers/  The contact form's back end (Cloudflare)
-tools/               make-icons.js: makes the icon PNGs from assets/icons/*.svg (NOT published)
+functions/ workers/  The contact form's back end and the visitor statistics endpoint (Cloudflare)
+tools/               make-icons.js (icon PNGs), feedback.sql (statistics database), test-event.mjs (NOT published)
 _headers             Security headers and caching for Cloudflare Pages
 .github/workflows/   Automatic checks on every pull request
 ```
@@ -207,4 +207,30 @@ The receiving address is kept only in the Worker's secrets, never in this reposi
 
 ### Visitor statistics
 
-Cloudflare Web Analytics (cookie-free) is switched on in the Pages project's settings; Cloudflare adds its script to every page. The security policy in `_headers` already allows it.
+Two cookie-free sources, both kept on Cloudflare. Nothing that identifies a visitor is stored (no IP address, no cookie, no name), and the Sources & About page says what is measured.
+
+1. **Cloudflare Web Analytics** is switched on in the Pages project's settings; Cloudflare adds its script to every page (the security policy in `_headers` already allows it). It counts visits, pages, referring sites, countries, devices and page speed.
+2. **The site's own counter**, `assets/stats.js`, sends small events to `/api/event` (`functions/api/event.js`), which stores them in Workers Analytics Engine (kept 3 months). Answers to "Was this chapter useful?" (the box at the end of every chapter, `_includes/useful.html`) and their optional notes are also saved in a D1 database, kept until you delete them. Only the live site at imamabdulaziz.com sends events, and browsers that ask not to be tracked send nothing except a Useful? answer the reader chooses to give.
+
+| Event | Sent when | Detail kept |
+|---|---|---|
+| `view` | a page opens | the site the visitor came from (name only) |
+| `depth` | the reader passes 25%, 50%, 75% and the end of a chapter | the depth |
+| `time` | the reader leaves or hides the page | seconds the page was in view |
+| `link` | a link is used | where it leads, and the part of the page (pager, toc, menu, header, language, home, map, footer, landing, text) |
+| `map` | a 3D map control is first used on a page | turn, zoom, reset, replay or year |
+| `useful` / `note` | a Useful? answer or note is sent | yes or no; the note goes only to D1 |
+| `notfound` | the 404 page shows | the missing address (as the page) |
+| `install` | the site is added to a phone's home screen | |
+
+Every event also keeps the page, its language, the device type (phone, tablet, computer) and the country. In Analytics Engine: `index1` = event, `blob1` event, `blob2` page, `blob3` language, `blob4` device, `blob5` country, `blob6` source, `blob7` detail, `blob8` page part, `double1` value.
+
+**Set up once in Cloudflare** (until then the box and the counter work, but nothing is stored):
+
+1. **D1 database:** Storage & Databases → D1 → Create, named `imamabdulaziz-feedback`. Open its **Console**, paste the contents of `tools/feedback.sql` and run it.
+2. **Bindings:** Workers & Pages → the Pages project → Settings → Bindings → Add:
+   - *Analytics Engine*, variable name `STATS`, dataset `imamabdulaziz_events` (created by the first event).
+   - *D1 database*, variable name `FEEDBACK`, database `imamabdulaziz-feedback`.
+3. Redeploy (or push any change) so the bindings take effect.
+
+To read the notes before the Stats page exists, run `SELECT created, page, useful, note FROM feedback WHERE note IS NOT NULL ORDER BY id DESC;` in the D1 Console. `node tools/test-event.mjs` tests the endpoint, and the checks fail if a page does not load `assets/stats.js` or a chapter lacks the Useful? box.

@@ -1,0 +1,19 @@
+{%- comment -%}
+  "Was this chapter useful?" at the end of each chapter. Hidden until assets/stats.js shows it.
+  Answers and notes go to /api/event (functions/api/event.js) and are kept in the FEEDBACK database.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+<section class="useful" aria-labelledby="useful-q" hidden>
+  <h2 class="useful-q" id="useful-q">{% if lang == "ar" %}هل كان هذا الفصل مفيدًا؟{% else %}Was this chapter useful?{% endif %}</h2>
+  <div class="useful-answers">
+    <button type="button" data-useful="yes">{% if lang == "ar" %}نعم{% else %}Yes{% endif %}</button>
+    <button type="button" data-useful="no">{% if lang == "ar" %}لا{% else %}No{% endif %}</button>
+  </div>
+  <p class="useful-status" role="status" data-thanks="{% if lang == 'ar' %}شكرًا لك.{% else %}Thank you.{% endif %}" data-sent="{% if lang == 'ar' %}شكرًا لك، وصلتنا ملاحظتك.{% else %}Thank you, your note was sent.{% endif %}"></p>
+  <form class="useful-more" hidden>
+    <label for="useful-note">{% if lang == "ar" %}هل من شيء نضيفه أو نصححه؟ (اختياري){% else %}Anything we should add or fix? (optional){% endif %}</label>
+    <textarea id="useful-note" maxlength="300" rows="3"></textarea>
+    <p class="form-note">{% if lang == "ar" %}يُرجى عدم كتابة اسمك أو بريدك أو أي معلومات شخصية. للرد عليك استخدم صفحة «تواصل معنا».{% else %}Please do not write your name, email or other personal details. To get a reply, use the Contact Us page.{% endif %}</p>
+    <button type="submit">{% if lang == "ar" %}إرسال{% else %}Send{% endif %}</button>
+  </form>
+</section>
