@@ -5,6 +5,7 @@
 - every page has a title of at most 70 characters and a description
 - the map data on each map page is valid JSON
 - every link and file reference inside the site points to something that exists
+- every page loads the visitor statistics script, and every chapter has the Useful? box
 """
 import html
 import json
@@ -49,6 +50,10 @@ for page in pages:
             json.loads(data)
         except ValueError as e:
             problems.append(f"{rel}: map data is not valid JSON ({e})")
+    if '<script src="/assets/stats.js" defer></script>' not in text:
+        problems.append(f"{rel}: does not load /assets/stats.js (visitor statistics)")
+    if 'class="layout-chapter' in text and 'class="useful"' not in text:
+        problems.append(f"{rel}: chapter without the Useful? box")
     for url in re.findall(r'(?:href|src|srcset)="(/[^"]*)"', text):
         if url.startswith("/api/"):
             continue

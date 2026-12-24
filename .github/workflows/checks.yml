@@ -46,5 +46,8 @@ jobs:
       - name: Built pages (links, titles, no leaked codes, no inline styles)
         run: python3 research/check_site.py _site
 
+      - name: Visitor statistics endpoint
+        run: node tools/test-event.mjs
+
       - name: HTML is valid
         run: npx --yes html-validate@8.24.1 "_site/**/*.html"

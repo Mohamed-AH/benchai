@@ -462,6 +462,28 @@ html[dir="rtl"] .tile-t { font-family: var(--f-display-ar); font-weight: 500; fo
 }
 .contact-form button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
 
+/* ---------- "Was this chapter useful?" (end of each chapter) ---------- */
+.useful { margin-top: 48px; padding: 20px 22px; background: var(--sand-2); border: 1px solid var(--clay); }
+.content .useful-q { font-family: var(--f-label); font-size: 1.3rem; font-weight: 500; margin: 0 0 12px; display: block; }
+.content .useful-q::before { content: none; }
+.useful-answers { display: flex; flex-wrap: wrap; gap: 12px; }
+.useful button {
+  font-family: var(--f-label); font-size: 1.05rem; cursor: pointer; min-width: 96px; padding: 8px 22px 10px;
+  background: var(--sand); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px;
+}
+.useful button:hover, .useful button:focus-visible { background: var(--adobe); color: var(--on-adobe); border-color: var(--adobe); }
+.useful-status { margin: 0; font-size: 1.1rem; }
+.useful-status:empty { display: none; }
+.useful-more { margin-top: 12px; max-width: 560px; }
+.useful-more label { display: block; font-family: var(--f-label); font-size: 1rem; margin-bottom: 6px; }
+.useful-more textarea {
+  display: block; width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.5; color: var(--ink); resize: vertical;
+  background: var(--sand); border: 1.5px solid var(--ink-soft); border-radius: 2px; padding: 8px 12px;
+}
+.useful-more textarea:focus-visible { border-color: var(--adobe); }
+.useful-more .form-note { margin: 6px 0 12px; }
+.useful[hidden], .useful [hidden] { display: none; }
+
 /* ---------- footer ---------- */
 .site-footer { position: relative; background: var(--ink); color: var(--sand); margin-top: auto; }
 .site-footer .crenels { position: absolute; inset-inline: 0; top: -13px; background: var(--ink); }
